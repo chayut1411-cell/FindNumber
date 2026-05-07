@@ -1,0 +1,6 @@
+{
+  "name": "ระบบค้นหาเลขที่รายชื่อ_Final",
+  "description": "ค้นหาเลขลำดับหรือข้อมูลจากรายชื่อ และระบบจัดการฐานข้อมูลสำหรับผู้ดูแล",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}

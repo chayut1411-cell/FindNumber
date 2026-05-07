@@ -1,0 +1,40 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Helper functions
+    function isSignedIn() {
+      return request.auth != null;
+    }
+    
+    function isAdmin() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isValidRecord(data) {
+      return data.firstName is string && data.firstName.size() <= 100 &&
+             data.lastName is string && data.lastName.size() <= 100 &&
+             data.datasetId is string && data.datasetId.size() <= 50;
+    }
+
+    // Records collection
+    match /records/{recordId} {
+      // Anyone can read/list for search
+      allow read, list: if true;
+      
+      // Only admin can write
+      allow create, update: if isAdmin() && isValidRecord(request.resource.data);
+      allow delete: if isAdmin();
+    }
+
+    // Config collection
+    match /config/main {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+  }
+}

@@ -1,0 +1,42 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600&display=swap');
+
+@theme {
+  --font-sans: "Prompt", ui-sans-serif, system-ui, sans-serif;
+  --color-primary: #2563eb;
+  --color-primary-dark: #1d4ed8;
+  --color-primary-light: #eff6ff;
+}
+
+body {
+  @apply bg-slate-50 text-slate-900 antialiased;
+  font-family: var(--font-sans);
+}
+
+.glass {
+  @apply bg-white/80 backdrop-blur-md border border-white/20;
+}
+
+.search-card {
+  @apply bg-white/90 backdrop-blur-xl border border-white/40 rounded-[2.5rem] shadow-2xl shadow-slate-200/40 p-10 max-w-xl w-full;
+}
+
+.admin-card {
+  @apply bg-white rounded-3xl shadow-sm border border-slate-100 p-8;
+}
+
+input {
+  @apply w-full pl-14 pr-6 py-4 rounded-2xl border border-slate-100 bg-slate-50/50 focus:outline-none focus:ring-4 focus:ring-primary/5 focus:border-primary/50 focus:bg-white transition-all text-lg;
+}
+
+button {
+  @apply cursor-pointer;
+}
+
+button.primary {
+  @apply bg-primary text-white px-6 py-3 rounded-xl font-medium hover:bg-primary-dark active:scale-[0.98] transition-all disabled:opacity-50 disabled:cursor-not-allowed;
+}
+
+button.secondary {
+  @apply bg-slate-100 text-slate-700 px-6 py-3 rounded-xl font-medium hover:bg-slate-200 active:scale-[0.98] transition-all;
+}

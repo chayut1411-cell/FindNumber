@@ -1,0 +1,37 @@
+{
+  "entities": {
+    "Person": {
+      "title": "Person",
+      "description": "Information about a person extracted from Excel",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "firstName": { "type": "string" },
+        "lastName": { "type": "string" },
+        "originalId": { "type": "string" },
+        "datasetId": { "type": "string", "description": "ID of the current upload batch" }
+      },
+      "required": ["id", "firstName", "lastName", "datasetId"]
+    },
+    "Config": {
+      "title": "Config",
+      "description": "Global application configuration",
+      "type": "object",
+      "properties": {
+        "activeDatasetId": { "type": "string" },
+        "lastUpdated": { "type": "string", "format": "date-time" }
+      },
+      "required": ["activeDatasetId", "lastUpdated"]
+    }
+  },
+  "firestore": {
+    "/config/main": {
+      "schema": "Config",
+      "description": "Main configuration document"
+    },
+    "/records/{recordId}": {
+      "schema": "Person",
+      "description": "Individual records from the Excel file"
+    }
+  }
+}
